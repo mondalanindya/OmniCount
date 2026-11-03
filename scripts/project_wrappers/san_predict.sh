@@ -7,7 +7,7 @@ VOCAB_FILE="$REPO_ROOT/outputs_sota/animals/animal_gt.txt"
 OUTPUT_BASE_DIR="$REPO_ROOT/outputs_sota/animals/binary_masks"
 CONFIG_FILE="$REPO_ROOT/external/SAN/configs/san_clip_vit_large_res4_coco.yaml"
 MODEL_PATH="$REPO_ROOT/external/SAN/models/san_vit_large_14.pth"
-PREDICT_SCRIPT="$REPO_ROOT/external/SAN/predict.py"
+PREDICT_SCRIPT="$REPO_ROOT/scripts/project_wrappers/san_predict.py"
 
 if [ ! -f "$VOCAB_FILE" ]; then
     echo "Vocabulary file not found: $VOCAB_FILE"
@@ -17,7 +17,7 @@ fi
 while IFS=$'\t' read -r image_name class_name; do
     img_path="${IMAGE_DIR}/${image_name}"
     output_dir="${OUTPUT_BASE_DIR}/${image_name%.*}"
-    output_file="${output_dir}/output_mask_${class_name}.jpg"
+    output_file="${output_dir}/output_mask_${class_name}.png"
 
     mkdir -p "$output_dir"
     echo "Processing $img_path with class $class_name..."

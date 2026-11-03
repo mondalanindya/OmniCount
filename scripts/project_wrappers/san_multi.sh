@@ -7,7 +7,7 @@ VOCAB_FILE="$REPO_ROOT/outputs_sota/ucf-50/ucf_classes.txt"
 OUTPUT_BASE_DIR="$REPO_ROOT/outputs_sota/ucf-50/binary_masks"
 CONFIG_FILE="$REPO_ROOT/external/SAN/configs/san_clip_vit_large_res4_coco.yaml"
 MODEL_PATH="$REPO_ROOT/external/SAN/models/san_vit_large_14.pth"
-PREDICT_SCRIPT="$REPO_ROOT/external/SAN/predict.py"
+PREDICT_SCRIPT="$REPO_ROOT/scripts/project_wrappers/san_predict.py"
 
 if [ ! -d "$IMAGE_DIR" ]; then
     echo "Image directory not found: $IMAGE_DIR"
@@ -27,7 +27,7 @@ while IFS=$'\t' read -r image_name vocab; do
 
     IFS=',' read -ra vocab_array <<< "$vocab"
     for class_name in "${vocab_array[@]}"; do
-        output_file="${output_dir}/output_mask_${class_name}.jpg"
+        output_file="${output_dir}/output_mask_${class_name}.png"
         echo "Processing $img_path with class $class_name..."
         python "$PREDICT_SCRIPT" \
             --config-file "$CONFIG_FILE" \
